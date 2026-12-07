@@ -195,8 +195,6 @@ public abstract partial class BunkumServer : IHotReloadable
         {
             try
             {
-                Debug.Assert(this._listener != null);
-
                 await this._listener!.WaitForConnectionAsync(
                     async context => await Task.Factory.StartNew(async () =>
                     {
