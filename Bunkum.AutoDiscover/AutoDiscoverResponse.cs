@@ -31,4 +31,10 @@ internal class AutoDiscoverResponse
     /// </summary>
     [JsonProperty("digestKeys", NullValueHandling = NullValueHandling.Ignore)]
     public AutoDiscoverDigestKeys? DigestKeys { get; set; }
+
+    /// <summary>
+    /// Who runs the server, when the server says.
+    /// </summary>
+    [JsonProperty("serverOwner", NullValueHandling = NullValueHandling.Ignore)]
+    public string? ServerOwner { get; set; }
 }

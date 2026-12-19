@@ -25,11 +25,12 @@ public static class BunkumServerExtensions
     /// <param name="digestKeys">
     /// The digest keys clients should be patched with.
     /// </param>
+    /// <param name="serverOwner">An optional name of who runs the server.</param>
     public static void AddAutoDiscover(this BunkumServer server, string serverBrand, string baseEndpoint,
         bool usesCustomDigestKey = false, string serverDescription = "", string? bannerImageUrl = null,
-        AutoDiscoverDigestKeys? digestKeys = null)
+        AutoDiscoverDigestKeys? digestKeys = null, string? serverOwner = null)
     {
-        AutoDiscoverConfig config = new(serverBrand, baseEndpoint, usesCustomDigestKey, serverDescription, bannerImageUrl, digestKeys);
+        AutoDiscoverConfig config = new(serverBrand, baseEndpoint, usesCustomDigestKey, serverDescription, bannerImageUrl, digestKeys, serverOwner);
         server.AddService<AutoDiscoverService>(config);
         server.AddEndpointGroup<AutoDiscoverEndpoints>();
     }
@@ -52,11 +53,12 @@ public static class BunkumServerExtensions
     /// <param name="digestKeys">
     /// The digest keys clients should be patched with.
     /// </param>
+    /// <param name="serverOwner">An optional name of who runs the server.</param>
     public static void AddAutoDiscover(this BunkumServer server, string serverBrand, AutoDiscoverDelegate urlDelegate,
         bool usesCustomDigestKey = false, string serverDescription = "", string? bannerImageUrl = null,
-        AutoDiscoverDigestKeys? digestKeys = null)
+        AutoDiscoverDigestKeys? digestKeys = null, string? serverOwner = null)
     {
-        AutoDiscoverConfig config = new(serverBrand, urlDelegate, usesCustomDigestKey, serverDescription, bannerImageUrl, digestKeys);
+        AutoDiscoverConfig config = new(serverBrand, urlDelegate, usesCustomDigestKey, serverDescription, bannerImageUrl, digestKeys, serverOwner);
         server.AddService<AutoDiscoverService>(config);
         server.AddEndpointGroup<AutoDiscoverEndpoints>();
     }

@@ -28,6 +28,7 @@ internal class AutoDiscoverEndpoints : EndpointGroup
             ServerDescription = config.ServerDescription,
             BannerImageUrl = config.BannerImageUrl,
             DigestKeys = config.DigestKeys,
+            ServerOwner = config.ServerOwner,
         };
     }
 }
