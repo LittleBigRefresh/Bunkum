@@ -353,4 +353,4 @@ MigrationBackup/
 .vscode/
 
 # BenchmarkDotNet
-*.bln
+**/.bdn/*
