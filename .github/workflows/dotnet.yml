@@ -19,8 +19,11 @@ jobs:
       - name: Restore
         run: dotnet restore /property:Configuration=Release
 
+      # Must use dotnet run instead of dotnet test, else MTP won't print non-error logs to console.
+      # Must set output to detailed, else MTP won't print successful test method names/parameters.
       - name: Run HTTP Server Tests
-        run: dotnet test -c Release --verbosity normal --project ./BunkumTests.HttpServer
+        run: dotnet run --output detailed -c Release --project ./BunkumTests.HttpServer
 
+      # BenchmarkDotNet prints everything we need already, so no need for detailed outputs.
       - name: Run Benchmarks
-        run: dotnet test -c Release --verbosity normal --project ./BunkumTests.Benchmarks
+        run: dotnet run --output normal -c Release --project ./BunkumTests.Benchmarks
