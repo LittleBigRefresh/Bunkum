@@ -15,7 +15,12 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 11.0.x
+
       - name: Restore
         run: dotnet restore /property:Configuration=Release
-      - name: Test
-        run: dotnet test -c Release --verbosity normal
+
+      - name: Run HTTP Server Tests
+        run: dotnet test -c Release --verbosity normal --project ./BunkumTests.HttpServer
+
+      - name: Run Benchmarks
+        run: dotnet test -c Release --verbosity normal --project ./BunkumTests.Benchmarks
