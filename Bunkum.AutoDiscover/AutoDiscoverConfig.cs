@@ -30,29 +30,41 @@ public struct AutoDiscoverConfig
     /// An optional boolean, when true it represents that the LBP server will only accept the digest key CustomServerDigest.
     /// </summary>
     public readonly bool UsesCustomDigestKey;
+    /// <summary>
+    /// The digest keys clients should be patched with.
+    /// </summary>
+    public readonly AutoDiscoverDigestKeys? DigestKeys;
+    /// <summary>
+    /// An optional name of who runs the server.
+    /// </summary>
+    public readonly string? ServerOwner;
 
     /// <summary>
     /// Instantiates an AutoDiscoverConfig.
     /// </summary>
-    public AutoDiscoverConfig(string serverBrand, string baseEndpoint, bool usesCustomDigestKey, string serverDescription = "", string? bannerImageUrl = null)
+    public AutoDiscoverConfig(string serverBrand, string baseEndpoint, bool usesCustomDigestKey, string serverDescription = "", string? bannerImageUrl = null, AutoDiscoverDigestKeys? digestKeys = null, string? serverOwner = null)
     {
         this.ServerBrand = serverBrand;
         this.BaseEndpoint = baseEndpoint;
         this.UsesCustomDigestKey = usesCustomDigestKey;
-        
+        this.DigestKeys = digestKeys;
+        this.ServerOwner = serverOwner;
+
         this.ServerDescription = serverDescription;
         this.BannerImageUrl = bannerImageUrl;
     }
-    
+
     /// <summary>
     /// Instantiates an AutoDiscoverConfig.
     /// </summary>
-    public AutoDiscoverConfig(string serverBrand, AutoDiscoverDelegate urlDelegate, bool usesCustomDigestKey, string serverDescription = "", string? bannerImageUrl = null)
+    public AutoDiscoverConfig(string serverBrand, AutoDiscoverDelegate urlDelegate, bool usesCustomDigestKey, string serverDescription = "", string? bannerImageUrl = null, AutoDiscoverDigestKeys? digestKeys = null, string? serverOwner = null)
     {
         this.ServerBrand = serverBrand;
         this.UrlDelegate = urlDelegate;
         this.UsesCustomDigestKey = usesCustomDigestKey;
-        
+        this.DigestKeys = digestKeys;
+        this.ServerOwner = serverOwner;
+
         this.ServerDescription = serverDescription;
         this.BannerImageUrl = bannerImageUrl;
     }
