@@ -11,7 +11,7 @@ namespace BunkumTests.HttpServer;
 
 [Parallelizable]
 [FixtureLifeCycle(LifeCycle.InstancePerTestCase)]
-public class ServerDependentTest
+public abstract class ServerDependentTest
 {
     private readonly ConcurrentQueue<Action> _stopTasks = new();
 
