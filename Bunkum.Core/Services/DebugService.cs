@@ -32,6 +32,18 @@ public class DebugService : Service
             
             context.InputStream.Seek(0, SeekOrigin.Begin);
         }
+
+        if (method.HasCustomAttribute<DebugRequestHeadersAttribute>())
+        {
+            List<string> headers = [];
+            foreach (string? key in context.RequestHeaders.AllKeys)
+            {
+                if (string.IsNullOrWhiteSpace(key)) continue;
+                headers.Add($"\t{key} = {context.RequestHeaders.Get(key)}");
+            }
+
+            this.Logger.LogDebug(BunkumCategory.Request, "Request headers for {0} (count: {1}):\n{2}", context.Uri.AbsolutePath, context.RequestHeaders.Count, string.Join('\n', headers));
+        }
         
         return null;
     }
@@ -39,10 +51,23 @@ public class DebugService : Service
     /// <inheritdoc/>
     public override void AfterRequestHandled(ListenerContext context, Response? response, MethodInfo method, Lazy<IDatabaseContext> database)
     {
-        if (!method.HasCustomAttribute<DebugResponseBodyAttribute>()) return;
         if (response == null) return;
-        
-        string body = Encoding.UTF8.GetString(response.Value.Data);
-        this.Logger.LogDebug(BunkumCategory.Request, "Response body for {0} ({1} bytes):\n{2}", context.Uri.AbsolutePath, response.Value.Data.Length, body);
+
+        if (method.HasCustomAttribute<DebugResponseBodyAttribute>())
+        {
+            string body = Encoding.UTF8.GetString(response.Value.Data);
+            this.Logger.LogDebug(BunkumCategory.Request, "Response body for {0} ({1} bytes):\n{2}", context.Uri.AbsolutePath, response.Value.Data.Length, body);
+        }
+
+        if (method.HasCustomAttribute<DebugResponseHeadersAttribute>())
+        {
+            List<string> headers = [];
+            foreach (KeyValuePair<string, string> headerPair in context.ResponseHeaders.ToList())
+            {
+                headers.Add($"\t{headerPair.Key} = {headerPair.Value}");
+            }
+
+            this.Logger.LogDebug(BunkumCategory.Request, "Response headers for {0} (count: {1}):\n{2}", context.Uri.AbsolutePath, context.ResponseHeaders.Count, string.Join('\n', headers));
+        }
     }
 }
